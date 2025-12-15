@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>edy - Deals under ₹499</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+  :root {
+    --bg-light: radial-gradient(circle at top, #0a0a23, #020214 70%);
+    --bg-glass: rgba(10, 10, 35, 0.75);
+    --primary-color: #6c63ff;
+    --primary-dark: #2d2a7c;
+    --accent-color: #ffb703;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --card-border: rgba(0, 0, 0, 0.08);
+    --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    background: var(--bg-light);
+    color: #e5e7eb;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    margin:0;
+}
+
+.edy-header {
+    background: var(--bg-glass);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 10px 0;
+}
+
+.logo-text {
+    font-size: 1.7em;
+    font-weight: 900;
+    color: var(--primary-color);
+    letter-spacing: -1px;
+    margin-left: 20px;
+}
+
+.top-nav a {
+    margin: 0 10px;
+    font-size: 0.9em;
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.top-nav a:hover {
+    color: var(--primary-color);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.subtext {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffd700;
+    padding: 6px 12px;
+    border-radius: 12px;
+    display: block;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* ===== PAGE ===== */
+.deals-page-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 30px 20px 20px;
+}
+
+.page-title {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--primary-dark);
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.page-subtitle {
+    font-size: 1.1em;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* ===== DEAL TABS ===== */
+.deals-filter-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.deal-tabs a {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 8px 18px;
+    transition: all 0.3s ease;
+    color: var(--text-dark);
+}
+
+.deal-tabs a.active {
+    background: var(--primary-color);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 6px 15px rgba(108, 99, 255, 0.35);
+}
+
+/* ===== LAYOUT ===== */
+.deals-layout {
+    display: flex;
+    gap: 30px;
+}
+
+/* SIDEBAR */
+.sidebar-filter {
+    background: rgba(20, 20, 50, 0.85);
+    backdrop-filter: blur(14px);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: var(--card-shadow);
+    color: #fff;
+}
+
+.filter-group h4 {
+    color: var(--primary-color);
+    font-size: 1em;
+    margin-bottom: 10px;
+}
+
+.filter-group li {
+    margin-bottom: 8px;
+}
+
+.filter-group li a {
+    color: var(--text-light);
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.filter-group li a:hover {
+    color: var(--accent-color);
+    padding-left: 5px;
+}
+
+/* PRODUCT GRID */
+.product-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* PRODUCT CARD */
+.product-card {
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 14px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,.05);
+    position: relative;
+    transition: transform 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.lowest-ever-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #008000;
+    color: #fff;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.product-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+}
+
+.product-title {
+    font-size: 14px;
+    margin: 10px 0;
+    height: 36px;
+    overflow: hidden;
+}
+
+.price-details {
+    border-top: 1px dashed var(--card-border);
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.current-price {
+    color: #e31a13;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.usual-price {
+    font-size: 12px;
+    color: var(--text-light);
+    text-decoration: line-through;
+}
+
+/* FLOAT CTA */
+.bottom-cta-float {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: var(--primary-color);
+    color: #fff;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.login-btn {
+    background-color: white;
+    color: var(--primary-color);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .deals-layout { flex-direction: column; }
+    .product-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media (max-width: 600px) {
+    .product-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="edy-header">
+  <div class="header-content">
+    <span class="logo-text">edy</span>
+    <nav class="top-nav">
+      <a href="#">Hot Deals</a>
+      <a href="#">Spend Lens</a>
+      <a href="#">Price Alert</a>
+      <a href="#">Ride Compare</a>
+    </nav>
+  </div>
+</header>
+
+<main class="deals-page-container">
+<h1 class="page-title">Deals under ₹499</h1>
+<p class="subtext">Verified budget-friendly deals</p>
+
+<div class="deals-filter-bar">
+  <div class="deal-tabs">
+    <a class="active">All Categories | Under ₹499</a>
+  </div>
+</div>
+
+<div class="deals-layout">
+  <aside class="sidebar-filter">
+    <h3>Filter</h3>
+    <div class="filter-group">
+      <h4>Electronics & Mobile</h4>
+      <ul>
+        <li><a href="#">Headphones</a></li>
+        <li><a href="#">Speakers</a></li>
+        <li><a href="#">Smartphones</a></li>
+        <li><a href="#">Power Banks</a></li>
+      </ul>
+    </div>
+    <div class="filter-group">
+      <h4>Home & Kitchen</h4>
+      <ul>
+        <li><a href="#">Cookware</a></li>
+        <li><a href="#">Appliances</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <section class="product-grid" id="product-grid"></section>
+</div>
+</main>
+
+<div class="bottom-cta-float">
+  <p>AI-powered savings for every purchase.</p>
+  <button class="login-btn">Enable savings</button>
+</div>
+
+<script>
+const products = [
+  { title: "Wireless Headphones", price: 399, usual: 599, img:"https://via.placeholder.com/150" },
+  { title: "Bluetooth Speaker", price: 299, usual: 499, img:"https://via.placeholder.com/150" },
+  { title: "Power Bank 10000mAh", price: 450, usual: 699, img:"https://via.placeholder.com/150" },
+  { title: "Smartwatch Budget", price: 399, usual: 899, img:"https://via.placeholder.com/150" },
+  { title: "Desk Lamp LED", price: 250, usual: 399, img:"https://via.placeholder.com/150" },
+  { title: "Water Bottle Stainless Steel", price: 199, usual: 349, img:"https://via.placeholder.com/150" },
+  { title: "Mini Table Fan", price: 249, usual: 549, img:"https://via.placeholder.com/150" },
+  { title: "Cookware Set", price: 399, usual: 799, img:"https://via.placeholder.com/150" },
+  { title: "Fitness Band", price: 399, usual: 699, img:"https://via.placeholder.com/150" },
+];
+
+const productGrid = document.getElementById('product-grid');
+
+products.forEach(product => {
+  const card = document.createElement('div');
+  card.className = 'product-card';
+  card.innerHTML = `
+    <img src="${product.img}" alt="${product.title}">
+    <span class="lowest-ever-tag">Lowest Price</span>
+    <h3 class="product-title">${product.title}</h3>
+    <div class="price-details">
+      <span class="current-price">₹${product.price}</span>
+      <span class="usual-price">₹${product.usual}</span>
+    </div>
+  `;
+  productGrid.appendChild(card);
+});
+</script>
+
+</body>
+</html>

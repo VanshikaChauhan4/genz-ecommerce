@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>edy - Deals under ₹399</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+  :root {
+    --bg-light: radial-gradient(circle at top, #0a0a23, #020214 70%);
+    --bg-glass: rgba(10, 10, 35, 0.75);
+    --primary-color: #6c63ff;
+    --primary-dark: #2d2a7c;
+    --accent-color: #ffb703;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --card-border: rgba(0, 0, 0, 0.08);
+    --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    background: var(--bg-light);
+    color: #e5e7eb;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    margin:0;
+}
+.edy-header {
+    background: var(--bg-glass);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    padding:10px 0;
+}
+.logo-text {
+    font-size: 1.7em;
+    font-weight: 900;
+    color: var(--primary-color);
+    letter-spacing: -1px;
+}
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding:0 20px;
+}
+.top-nav a {
+    margin: 0 10px;
+    font-size: 0.9em;
+    color: var(--text-light);
+    text-decoration:none;
+}
+.top-nav a:hover { color: var(--primary-color); }
+.login-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.subtext {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffd700;
+    padding: 6px 12px;
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Main Deals Container */
+.deals-page-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 30px 20px 20px;
+}
+.page-title {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--primary-dark);
+    text-align: center;
+    margin-bottom: 5px;
+}
+.page-subtitle {
+    font-size: 1.1em;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 30px;
+}
+.deals-filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.deal-tabs a {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 8px 18px;
+    transition: all 0.3s ease;
+}
+.deal-tabs a.active {
+    background: var(--primary-color);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 6px 15px rgba(108, 99, 255, 0.35);
+}
+
+/* Layout */
+.deals-layout {
+    display: flex;
+    gap: 30px;
+}
+
+/* Sidebar */
+.sidebar-filter {
+    background: rgba(20, 20, 50, 0.85);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius:16px;
+    padding:20px;
+    min-width:200px;
+}
+.filter-group h4 { color: var(--primary-dark); margin-bottom:8px; }
+.filter-group li a {
+    color: var(--text-light);
+    display:block;
+    margin: 5px 0;
+    transition:0.2s;
+}
+.filter-group li a:hover { color: var(--primary-color); padding-left:5px; }
+
+/* Product Grid */
+.product-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Product Card */
+.product-card {
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 14px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,.05);
+  position: relative;
+}
+.product-card img {
+  width:100%;
+  height:150px;
+  object-fit:contain;
+}
+.lowest-ever-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #008000;
+  color: #fff;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.product-title {
+  font-size: 14px;
+  margin: 10px 0 10px;
+  height: 36px;
+  overflow: hidden;
+}
+.price-details {
+  border-top: 1px dashed var(--card-border);
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+.current-price { color:#e31a13; font-weight:bold; }
+.usual-price { font-size:12px; color:var(--text-light); text-decoration:line-through; }
+
+/* CTA */
+.bottom-cta-float {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: var(--primary-color);
+  color: #fff;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Responsive */
+@media(max-width:900px){ .deals-layout{flex-direction:column;} .product-grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:600px){ .product-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<header class="edy-header">
+  <div class="header-content">
+    <span class="logo-text">edy</span>
+    <nav class="top-nav">
+      <a href="#">Hot Deals</a>
+      <a href="#">Spend Lens</a>
+      <a href="#">Price Alert</a>
+      <a href="#">Ride Compare</a>
+    </nav>
+    <button class="login-btn">Login</button>
+  </div>
+</header>
+
+<main class="deals-page-container">
+  <h1 class="page-title">Deals under ₹399</h1>
+  <p class="subtext">Verified budget-friendly deals</p>
+
+  <div class="deals-filter-bar">
+    <div class="deal-tabs">
+      <a class="active">Electronics & Mobile</a>
+    </div>
+  </div>
+
+  <div class="deals-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar-filter">
+      <h3>Filter</h3>
+      <div class="filter-group">
+        <h4>Electronics & Mobile</h4>
+        <ul>
+          <li><a href="#">Headphones</a></li>
+          <li><a href="#">Smartphones</a></li>
+          <li><a href="#">Bluetooth Speakers</a></li>
+          <li><a href="#">Power Banks</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Product Grid -->
+    <section class="product-grid" id="product-grid"></section>
+  </div>
+</main>
+
+<div class="bottom-cta-float">
+  <p>AI-powered savings for every purchase.</p>
+  <button class="login-btn">Enable savings</button>
+</div>
+
+<script>
+const products = [
+  {title:"Bluetooth Headphones", img:"https://via.placeholder.com/150", price:299, usual:499},
+  {title:"Portable Power Bank", img:"https://via.placeholder.com/150", price:349, usual:599},
+  {title:"Wireless Mouse", img:"https://via.placeholder.com/150", price:199, usual:399},
+  {title:"Smart LED Bulb", img:"https://via.placeholder.com/150", price:149, usual:299},
+  {title:"USB-C Charger", img:"https://via.placeholder.com/150", price:249, usual:399},
+  {title:"Bluetooth Speaker", img:"https://via.placeholder.com/150", price:399, usual:699},
+  {title:"Smartphone Stand", img:"https://via.placeholder.com/150", price:199, usual:349},
+  {title:"Wireless Earbuds", img:"https://via.placeholder.com/150", price:379, usual:599},
+  {title:"Fitness Band", img:"https://via.placeholder.com/150", price:359, usual:499},
+];
+
+const grid = document.getElementById("product-grid");
+
+products.forEach(p => {
+  const card = document.createElement("div");
+  card.classList.add("product-card");
+  card.innerHTML = `
+    <div class="lowest-ever-tag">Lowest Ever</div>
+    <img src="${p.img}" alt="${p.title}">
+    <div class="product-title">${p.title}</div>
+    <div class="price-details">
+      <span class="current-price">₹${p.price}</span>
+      <span class="usual-price">₹${p.usual}</span>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>
